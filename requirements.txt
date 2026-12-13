@@ -1,0 +1,15 @@
+# Tested with Python 3.13
+pandas==2.3.1
+numpy==2.3.2
+yfinance==1.8.0
+matplotlib==3.10.5
+scipy==1.16.1
+statsmodels==0.14.5
+pmdarima==2.1.1
+arch==9.0.0
+scikit-learn==1.7.1
+torch==2.15.0
+# Timestral is installed from Mistral AI's GitHub (it is not on PyPI); pinned to the commit used here
+timestral @ git+https://github.com/mistralai/timestral.git@a534bdbd244d64f3d9d743f46c7bf6fc330ed4ff
+notebook==7.6.5
+ipykernel==6.30.1

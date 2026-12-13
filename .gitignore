@@ -1,0 +1,11 @@
+# macOS system files
+.DS_Store
+
+# Jupyter autosaves
+.ipynb_checkpoints/
+
+# Python cache
+__pycache__/
+
+# Yahoo Finance data (not redistributed; the notebook downloads it automatically)
+data/
