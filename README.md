@@ -1,15 +1,15 @@
 # Implied Volatility Forecasting — S&P 500 (VIX)
 
-Forecasting next-day implied volatility of the S&P 500, measured by the **VIX index**, with traditional time-series models (ARIMA, GJR-GARCH), an LSTM neural network, and **Timestral-209M**, a pretrained time-series foundation model from Mistral AI. Forecasts are compared on accuracy (RMSE, MAE, MAPE, Diebold-Mariano tests) and on economic value through a backtested volatility-timing strategy.
+Forecasting next-day implied volatility of the S&P 500, measured by the **VIX index** using traditional time-series models (ARIMA, GJR-GARCH), and ML models (an LSTM neural network, and **Timestral-209M**, a pretrained time-series foundation model from Mistral AI). Forecasts are compared on accuracy (RMSE, MAE, MAPE, Diebold-Mariano tests) and on economic value through a backtested volatility-timing strategy.
 
-Everything is in one notebook: [`implied_volatility_forecasting_sp500.ipynb`](implied_volatility_forecasting_sp500.ipynb).
+Everything is done in one notebook: [`implied_volatility_forecasting_sp500.ipynb`](implied_volatility_forecasting_sp500.ipynb).
 
 ## Project outline
 
 1. **Data:** daily VIX and S&P 500 (1990 – Dec 2026) from Yahoo Finance; SPY and 13-week T-bill yields (^IRX) for the backtest.
 2. **Exploratory analysis:** volatility clustering (ACF of squared returns, ARCH-LM test), persistence (ACF/PACF, ADF and KPSS stationarity tests), the leverage effect, the volatility risk premium (VIX vs realized volatility), and mean-reversion half-life.
 3. **Models:**
-   - Naive benchmark (tomorrow's VIX = today's VIX)
+   - Naive benchmark (tomorrow's VIX = today's VIX) (our baseline)
    - ARIMA(1,0,5) on log VIX, selected by AIC and validation performance
    - GJR-GARCH(1,1,1) with Student's t errors on S&P 500 returns
    - LSTM (5-seed average), with 11 features and a VIX-only version
@@ -67,5 +67,9 @@ Then run all cells.
 ## Data sources
 
 All market data comes from Yahoo Finance via [`yfinance`](https://github.com/ranaroussi/yfinance): `^VIX`, `^GSPC`, `SPY` and `^IRX`. The data files are not included in this repository; the notebook downloads them automatically.
+
+## Further Work
+
+To add more assets to the model to further improve the current model and the backtesting results.
 
 *This project is for educational purposes only and is not investment advice.*
